@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreeLane — Mission Control</title>
+  <style>
+    :root {
+      --bg: #0b101b;
+      --bg-elevated: #111827;
+      --surface: #151e31;
+      --surface-hover: #1b2640;
+      --border: #24324d;
+      --border-strong: #334569;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --yellow: #f59e0b;
+      --yellow-soft: rgba(245, 158, 11, 0.15);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.15);
+      --pink: #ec4899;
+      --pink-soft: rgba(236, 72, 153, 0.15);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Heebo", "Rubik", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button, select, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    .app {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 18px 20px 40px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #111a2e 0%, #0e1627 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(56, 189, 248, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .traffic-dots {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .traffic-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: block;
+    }
+    .traffic-dots .d-red { background: var(--red); }
+    .traffic-dots .d-yellow { background: var(--yellow); }
+    .traffic-dots .d-green { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .pkg-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      direction: ltr;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulse 2s infinite;
+    }
+    .pulse.paused { background: var(--yellow); animation: none; }
+    .pulse.error { background: var(--red); animation: none; }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #06101f;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Tabs */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text);
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-select, .filter-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+    }
+    .filter-select:focus, .filter-input:focus {
+      border-color: var(--accent);
+    }
+    .filter-input {
+      min-width: 190px;
+    }
+
+    /* Sprint banner */
+    .sprint-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .sprint-banner-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .sprint-banner-goal {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    /* Kanban Board */
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(245px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      align-items: start;
+    }
+
+    .kanban-col {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .col-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .col-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .col-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .col-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .empty-col {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 12px;
+      padding: 24px 8px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .ticket-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .ticket-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .ticket-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .ticket-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      direction: ltr;
+    }
+
+    .ticket-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-p0 { background: var(--red-soft); color: #fca5a5; }
+    .b-p1 { background: var(--yellow-soft); color: #fcd34d; }
+    .b-p2 { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
+    .b-feature { background: var(--accent-soft); color: #7dd3fc; }
+    .b-infra { background: var(--purple-soft); color: #d8b4fe; }
+    .b-qa, .b-uat { background: var(--pink-soft); color: #f9a8d4; }
+    .b-security { background: var(--red-soft); color: #fca5a5; }
+    .b-bug { background: var(--yellow-soft); color: #fde68a; }
+    .b-sprint { background: rgba(148, 163, 184, 0.14); color: var(--text-muted); font-family: ui-monospace, monospace; }
+
+    .ticket-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 9px;
+      line-height: 1.4;
+    }
+
+    .ticket-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      padding-top: 8px;
+    }
+
+    .agent-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .agent-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .agent-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 135px;
+    }
+
+    /* Section Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Agent Cards */
+    .agent-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .agent-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .agent-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .agent-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #090d16;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .st-pass, .st-done, .st-active { background: var(--green-soft); color: #86efac; }
+    .st-in_progress { background: var(--accent-soft); color: #7dd3fc; }
+    .st-pending, .st-planned, .st-idle { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    .st-fail, .st-failing { background: var(--red-soft); color: #fca5a5; }
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .activity-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .activity-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Architecture Tree */
+    .comp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mono-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--accent);
+      background: rgba(15, 23, 42, 0.8);
+      padding: 3px 8px;
+      border-radius: 6px;
+      direction: ltr;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    /* Gate Table */
+    .gate-table-wrap {
+      overflow-x: auto;
+    }
+    table.gate-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+    table.gate-table th, table.gate-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+      font-size: 13px;
+    }
+    table.gate-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    .sec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .criteria-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .criteria-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--surface);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .kanban-grid { grid-template-columns: repeat(5, 270px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <div class="traffic-dots">
+            <span class="d-red"></span>
+            <span class="d-yellow"></span>
+            <span class="d-green"></span>
+          </div>
+        </div>
+        <div>
+          <div class="brand-title">
+            <h1 id="projectName">FreeLane</h1>
+            <span class="pkg-pill" id="packageId">com.freelane.app</span>
+            <a id="repoLink" href="https://github.com/liran6/freelane" target="_blank" rel="noopener" style="font-size:12px;">GitHub ↗</a>
+          </div>
+          <p class="brand-sub" id="projectTagline"></p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="sync-badge" id="syncBadge">
+          <span class="pulse" id="syncDot"></span>
+          <span id="syncText"></span>
+        </div>
+        <button class="btn" id="refreshBtn" type="button"></button>
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button class="lang-btn" id="langHeBtn" type="button" data-lang="he">עברית</button>
+          <button class="lang-btn" id="langEnBtn" type="button" data-lang="en">English</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <nav class="nav-bar">
+      <div class="tabs" id="tabBar">
+        <button class="tab-btn active" data-tab="kanban" type="button"></button>
+        <button class="tab-btn" data-tab="agents" type="button"></button>
+        <button class="tab-btn" data-tab="architecture" type="button"></button>
+        <button class="tab-btn" data-tab="gates" type="button"></button>
+      </div>
+      <div class="filters" id="kanbanFilters">
+        <select class="filter-select" id="sprintFilter"></select>
+        <select class="filter-select" id="agentFilter"></select>
+        <select class="filter-select" id="typeFilter"></select>
+        <input class="filter-input" id="searchInput" type="search" />
+      </div>
+    </nav>
+
+    <div id="sprintBanner" class="sprint-banner"></div>
+
+    <main>
+      <section id="view-kanban">
+        <div class="kanban-grid" id="kanbanGrid"></div>
+      </section>
+
+      <section id="view-agents" class="hidden">
+        <div class="grid-2">
+          <div class="panel">
+            <h2 id="rosterHeading"></h2>
+            <div class="grid-3" id="agentCards" style="grid-template-columns: 1fr;"></div>
+          </div>
+          <div class="panel">
+            <h2 id="feedHeading"></h2>
+            <div class="activity-list" id="activityFeed"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-architecture" class="hidden">
+        <div class="panel">
+          <h2 id="archHeading"></h2>
+          <div class="grid-3" id="componentGrid"></div>
+        </div>
+      </section>
+
+      <section id="view-gates" class="hidden">
+        <div class="grid-2">
+          <div class="panel">
+            <h2 id="gatesHeading"></h2>
+            <div class="gate-table-wrap">
+              <table class="gate-table" id="gateTable"></table>
+            </div>
+          </div>
+          <div class="panel">
+            <h2 id="securityHeading"></h2>
+            <div class="sec-list" id="securityList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="ticketModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" id="ticketModal"></div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'freelane_dashboard_lang';
+      let currentLang = localStorage.getItem(STORAGE_KEY) || 'he';
+      if (currentLang !== 'he' && currentLang !== 'en') currentLang = 'he';
+
+      let currentTab = 'kanban';
+      let boardData = null;
+      let selectedSprint = 'ALL';
+      let selectedAgent = 'ALL';
+      let selectedType = 'ALL';
+      let searchQuery = '';
+
+      const I18N = {
+        he: {
+          pageTitle: 'FreeLane — לוח בקרה ו-Kanban',
+          refresh: 'רענון',
+          liveSync: 'סנכרון חי',
+          staticMode: 'תצוגת מצב שמורה',
+          syncError: 'שגיאת טעינה',
+          tabs: {
+            kanban: 'לוח Kanban',
+            agents: 'צוות סוכנים ופעילות',
+            architecture: 'ארכיטקטורה ועץ רכיבים',
+            gates: 'שערי QA, UAT ואבטחה'
+          },
+          columns: {
+            'Backlog': 'צבר משימות (Backlog)',
+            'To Do': 'לביצוע (To Do)',
+            'In Progress': 'בעבודה (In Progress)',
+            'QA / UAT': 'בדיקות QA / UAT',
+            'Done': 'הושלם (Done)'
+          },
+          types: {
+            ALL: 'כל הסוגים',
+            Feature: 'פיצ\'ר',
+            Bug: 'באג',
+            QA: 'בדיקות QA',
+            UAT: 'קבלה UAT',
+            Security: 'אבטחה',
+            Infra: 'תשתית'
+          },
+          statuses: {
+            passing: 'תקין (Passing)',
+            pass: 'עבר',
+            pending: 'ממתין',
+            failing: 'נכשל',
+            fail: 'נכשל',
+            done: 'הושלם',
+            in_progress: 'בעבודה',
+            planned: 'מתוכנן',
+            active: 'פעיל כעת',
+            idle: 'זמין',
+            'In Progress': 'בביצוע',
+            'Planned': 'מתוכנן',
+            'Done': 'הושלם'
+          },
+          kpi: {
+            progress: 'התקדמות MVP כוללת',
+            sprintProgress: 'התקדמות ספרינט פעיל',
+            buildHealth: 'סטטוס בנייה ובדיקות',
+            perfBudget: 'תקציב ביצועים ודאטה',
+            securityGate: 'שער אבטחה ופרטיות',
+            ticketsDone: 'משימות הושלמו',
+            testsPassed: 'בדיקות עברו',
+            checksPassed: 'בדיקות אבטחה עברו'
+          },
+          filters: {
+            allSprints: 'כל הספרינטים (S0–S3)',
+            allAgents: 'כל הסוכנים',
+            searchPlaceholder: 'חיפוש משימה או מזהה (FL-)...'
+          },
+          headings: {
+            roster: 'צוות הסוכנים המתמחים',
+            feed: 'יומן פעילות בזמן אמת',
+            arch: 'ארכיטקטורת המערכת ועץ רכיבים',
+            gates: 'מטריצת שערי Definition of Done לפי ספרינט',
+            security: 'צ\'קליסט אבטחה ופרטיות (Privacy by Design)'
+          },
+          gateCols: {
+            sprint: 'ספרינט',
+            build: 'בנייה',
+            unit_tests: 'בדיקות יחידה',
+            qa_uat: 'QA / UAT',
+            security_audit: 'אבטחה',
+            git_push: 'דחיפה ל-Git'
+          },
+          labels: {
+            emptyCol: 'אין משימות בעמודה זו',
+            currentTicket: 'משימה נוכחית',
+            none: 'אין כרגע',
+            completedCount: 'הושלמו',
+            owner: 'אחראי',
+            coverage: 'כיסוי בדיקות',
+            acceptance: 'קריטריוני קבלה (DoD)',
+            files: 'קבצים שנגעו בהם',
+            noFiles: 'טרם עודכנו קבצים',
+            status: 'סטטוס',
+            sprint: 'ספרינט',
+            priority: 'עדיפות',
+            updated: 'עודכן',
+            noActivity: 'אין עדיין פעילות מתועדת.'
+          }
+        },
+        en: {
+          pageTitle: 'FreeLane — Mission Control',
+          refresh: 'Refresh',
+          liveSync: 'Live Sync',
+          staticMode: 'Embedded Snapshot',
+          syncError: 'Load Error',
+          tabs: {
+            kanban: 'Kanban Board',
+            agents: 'Agents & Activity',
+            architecture: 'Architecture & Tree',
+            gates: 'QA / UAT & Security Gates'
+          },
+          columns: {
+            'Backlog': 'Backlog',
+            'To Do': 'To Do',
+            'In Progress': 'In Progress',
+            'QA / UAT': 'QA / UAT',
+            'Done': 'Done'
+          },
+          types: {
+            ALL: 'All Types',
+            Feature: 'Feature',
+            Bug: 'Bug',
+            QA: 'QA',
+            UAT: 'UAT',
+            Security: 'Security',
+            Infra: 'Infra'
+          },
+          statuses: {
+            passing: 'Passing',
+            pass: 'Pass',
+            pending: 'Pending',
+            failing: 'Failing',
+            fail: 'Fail',
+            done: 'Done',
+            in_progress: 'In Progress',
+            planned: 'Planned',
+            active: 'Active',
+            idle: 'Idle',
+            'In Progress': 'In Progress',
+            'Planned': 'Planned',
+            'Done': 'Done'
+          },
+          kpi: {
+            progress: 'Overall MVP Progress',
+            sprintProgress: 'Current Sprint Progress',
+            buildHealth: 'Build & Test Health',
+            perfBudget: 'Latency & Data Budget',
+            securityGate: 'Security & Privacy Gate',
+            ticketsDone: 'tickets done',
+            testsPassed: 'tests passed',
+            checksPassed: 'security checks passed'
+          },
+          filters: {
+            allSprints: 'All Sprints (S0–S3)',
+            allAgents: 'All Agents',
+            searchPlaceholder: 'Search ticket or ID (FL-)...'
+          },
+          headings: {
+            roster: 'Specialized Agent Roster',
+            feed: 'Live Activity Feed',
+            arch: 'System Architecture & Component Tree',
+            gates: 'Definition of Done (DoD) Gate Matrix',
+            security: 'Security & Privacy Audit Checklist'
+          },
+          gateCols: {
+            sprint: 'Sprint',
+            build: 'Build',
+            unit_tests: 'Unit Tests',
+            qa_uat: 'QA / UAT',
+            security_audit: 'Security',
+            git_push: 'Git Push'
+          },
+          labels: {
+            emptyCol: 'No tickets in this column',
+            currentTicket: 'Current Ticket',
+            none: 'None',
+            completedCount: 'Completed',
+            owner: 'Owner',
+            coverage: 'Test Coverage',
+            acceptance: 'Acceptance Criteria (DoD)',
+            files: 'Files Touched',
+            noFiles: 'No files touched yet',
+            status: 'Status',
+            sprint: 'Sprint',
+            priority: 'Priority',
+            updated: 'Updated',
+            noActivity: 'No activity logged yet.'
+          }
+        }
+      };
+
+      const COLUMNS = [
+        { key: 'Backlog', color: '#64748b' },
+        { key: 'To Do', color: '#38bdf8' },
+        { key: 'In Progress', color: '#f59e0b' },
+        { key: 'QA / UAT', color: '#ec4899' },
+        { key: 'Done', color: '#22c55e' }
+      ];
+
+      function t() { return I18N[currentLang]; }
+      function pick(obj, base) {
+        if (!obj) return '';
+        return obj[base + '_' + currentLang] || obj[base + '_en'] || obj[base] || '';
+      }
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function applyDirection() {
+        const html = document.documentElement;
+        html.lang = currentLang;
+        html.dir = currentLang === 'he' ? 'rtl' : 'ltr';
+        document.title = t().pageTitle;
+        document.getElementById('langHeBtn').classList.toggle('active', currentLang === 'he');
+        document.getElementById('langEnBtn').classList.toggle('active', currentLang === 'en');
+      }
+
+      function setLanguage(lang) {
+        currentLang = lang === 'en' ? 'en' : 'he';
+        localStorage.setItem(STORAGE_KEY, currentLang);
+        applyDirection();
+        renderAll();
+      }
+
+      function getAgentMap() {
+        const map = {};
+        if (boardData && Array.isArray(boardData.agents)) {
+          boardData.agents.forEach(a => { map[a.id] = a; });
+        }
+        return map;
+      }
+
+      function formatTime(iso) {
+        if (!iso) return '';
+        try {
+          const d = new Date(iso);
+          return d.toLocaleTimeString(currentLang === 'he' ? 'he-IL' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
+        } catch {
+          return iso;
+        }
+      }
+
+      function renderHeader() {
+        const p = boardData.project || {};
+        document.getElementById('projectName').textContent = p.name || 'FreeLane';
+        document.getElementById('packageId').textContent = p.package_id || 'com.freelane.app';
+        document.getElementById('projectTagline').textContent = pick(p, 'tagline');
+        const repoLink = document.getElementById('repoLink');
+        if (p.repo_url) repoLink.href = p.repo_url;
+        document.getElementById('refreshBtn').textContent = '↻ ' + t().refresh;
+      }
+
+      function renderKPIs() {
+        const tickets = boardData.tickets || [];
+        const total = tickets.length;
+        const done = tickets.filter(tk => tk.status === 'Done').length;
+        const overallPct = total ? Math.round((done / total) * 100) : 0;
+
+        const curSprintId = (boardData.project && boardData.project.current_sprint) || 'S0';
+        const sprintTickets = tickets.filter(tk => tk.sprint === curSprintId);
+        const sprintDone = sprintTickets.filter(tk => tk.status === 'Done').length;
+        const sprintPct = sprintTickets.length ? Math.round((sprintDone / sprintTickets.length) * 100) : 0;
+
+        const health = boardData.system_health || {};
+        const sec = boardData.security_checks || [];
+        const secPass = sec.filter(s => s.status === 'pass').length;
+
+        const buildLabel = t().statuses[health.build_status] || health.build_status || 'pending';
+        const buildColor = health.build_status === 'passing' ? 'var(--green)' : (health.build_status === 'failing' ? 'var(--red)' : 'var(--yellow)');
+
+        document.getElementById('kpiGrid').innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label"><span>${t().kpi.progress}</span><span>${overallPct}%</span></div>
+            <div class="kpi-value">${done} <span style="font-size:14px;color:var(--text-muted);font-weight:500;">/ ${total} ${t().kpi.ticketsDone}</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${overallPct}%"></div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>${t().kpi.sprintProgress} (${esc(curSprintId)})</span><span>${sprintPct}%</span></div>
+            <div class="kpi-value">${sprintDone} <span style="font-size:14px;color:var(--text-muted);font-weight:500;">/ ${sprintTickets.length} ${t().kpi.ticketsDone}</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${sprintPct}%"></div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>${t().kpi.buildHealth}</span><span class="status-pill st-${esc(health.build_status || 'pending')}">${esc(buildLabel)}</span></div>
+            <div class="kpi-value" style="color:${buildColor}">${health.test_pass_rate || 0}%</div>
+            <div class="kpi-sub">${health.tests_passed || 0} / ${health.tests_total || 0} ${t().kpi.testsPassed}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>${t().kpi.perfBudget}</span></div>
+            <div class="kpi-value" style="direction:ltr;justify-content:flex-start;">
+              <span>${health.tick_latency_ms || 0}ms</span>
+              <span style="font-size:13px;color:var(--text-muted);font-weight:500;">/ &lt;${health.tick_budget_ms || 5}ms</span>
+            </div>
+            <div class="kpi-sub" style="direction:ltr;">GeoJSON: ${health.dataset_size_kb || 0}KB / &lt;${health.dataset_budget_kb || 300}KB</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>${t().kpi.securityGate}</span></div>
+            <div class="kpi-value">${secPass} <span style="font-size:14px;color:var(--text-muted);font-weight:500;">/ ${sec.length} ${t().kpi.checksPassed}</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${sec.length ? Math.round((secPass / sec.length) * 100) : 0}%"></div></div>
+          </div>
+        `;
+      }
+
+      function renderNavAndFilters() {
+        const counts = {
+          kanban: (boardData.tickets || []).length,
+          agents: (boardData.agents || []).length,
+          architecture: ((boardData.system_health && boardData.system_health.component_tree) || []).length,
+          gates: (boardData.security_checks || []).length
+        };
+
+        document.querySelectorAll('#tabBar .tab-btn').forEach(btn => {
+          const tab = btn.dataset.tab;
+          btn.classList.toggle('active', tab === currentTab);
+          btn.innerHTML = `${esc(t().tabs[tab])} <span class="tab-count">${counts[tab]}</span>`;
+        });
+
+        document.getElementById('kanbanFilters').classList.toggle('hidden', currentTab !== 'kanban');
+
+        const sprintSel = document.getElementById('sprintFilter');
+        const sprintOpts = [`<option value="ALL">${esc(t().filters.allSprints)}</option>`]
+          .concat((boardData.sprints || []).map(sp => `<option value="${esc(sp.id)}">${esc(pick(sp, 'name'))}</option>`));
+        sprintSel.innerHTML = sprintOpts.join('');
+        sprintSel.value = selectedSprint;
+
+        const agentSel = document.getElementById('agentFilter');
+        const agentOpts = [`<option value="ALL">${esc(t().filters.allAgents)}</option>`]
+          .concat((boardData.agents || []).map(ag => `<option value="${esc(ag.id)}">${esc(pick(ag, 'name'))}</option>`));
+        agentSel.innerHTML = agentOpts.join('');
+        agentSel.value = selectedAgent;
+
+        const typeSel = document.getElementById('typeFilter');
+        typeSel.innerHTML = ['ALL', 'Feature', 'Infra', 'QA', 'UAT', 'Security', 'Bug']
+          .map(tp => `<option value="${tp}">${esc(t().types[tp])}</option>`).join('');
+        typeSel.value = selectedType;
+
+        const searchEl = document.getElementById('searchInput');
+        searchEl.placeholder = t().filters.searchPlaceholder;
+        searchEl.value = searchQuery;
+      }
+
+      function renderSprintBanner() {
+        const banner = document.getElementById('sprintBanner');
+        const sprintId = selectedSprint === 'ALL' ? (boardData.project.current_sprint || 'S0') : selectedSprint;
+        const sp = (boardData.sprints || []).find(s => s.id === sprintId);
+        if (!sp) {
+          banner.classList.add('hidden');
+          return;
+        }
+        banner.classList.remove('hidden');
+        const stKey = sp.status === 'Done' ? 'done' : (sp.status === 'In Progress' ? 'in_progress' : 'planned');
+        banner.innerHTML = `
+          <div>
+            <div class="sprint-banner-title">${esc(pick(sp, 'name'))}</div>
+            <div class="sprint-banner-goal">${esc(pick(sp, 'goal'))}</div>
+          </div>
+          <span class="status-pill st-${stKey}">${esc(t().statuses[sp.status] || sp.status)}</span>
+        `;
+      }
+
+      function getFilteredTickets() {
+        const q = searchQuery.trim().toLowerCase();
+        return (boardData.tickets || []).filter(tk => {
+          if (selectedSprint !== 'ALL' && tk.sprint !== selectedSprint) return false;
+          if (selectedAgent !== 'ALL' && tk.assignee !== selectedAgent) return false;
+          if (selectedType !== 'ALL' && tk.type !== selectedType) return false;
+          if (q) {
+            const hay = `${tk.id} ${tk.title_en} ${tk.title_he} ${tk.description_en || ''} ${tk.description_he || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderKanban() {
+        const agentMap = getAgentMap();
+        const filtered = getFilteredTickets();
+        const grid = document.getElementById('kanbanGrid');
+
+        grid.innerHTML = COLUMNS.map(col => {
+          const items = filtered.filter(tk => tk.status === col.key);
+          const cardsHtml = items.length ? items.map(tk => {
+            const ag = agentMap[tk.assignee] || {};
+            const typeClass = 'b-' + (tk.type || 'feature').toLowerCase();
+            const prioClass = 'b-' + (tk.priority || 'p1').toLowerCase();
+            const criteria = tk.acceptance_criteria || [];
+            const doneCrit = criteria.filter(c => c.done).length;
+            return `
+              <article class="ticket-card" data-ticket-id="${esc(tk.id)}">
+                <div class="ticket-top">
+                  <span class="ticket-id">${esc(tk.id)}</span>
+                  <div class="ticket-badges">
+                    <span class="badge b-sprint">${esc(tk.sprint)}</span>
+                    <span class="badge ${prioClass}">${esc(tk.priority)}</span>
+                    <span class="badge ${typeClass}">${esc(t().types[tk.type] || tk.type)}</span>
+                  </div>
+                </div>
+                <h3 class="ticket-title">${esc(pick(tk, 'title'))}</h3>
+                <div class="ticket-footer">
+                  <span class="agent-chip">
+                    <span class="agent-dot" style="background:${esc(ag.color || '#94a3b8')}"></span>
+                    <span class="agent-name">${esc(pick(ag, 'name') || tk.assignee)}</span>
+                  </span>
+                  <span style="direction:ltr;font-family:ui-monospace,monospace;">✓ ${doneCrit}/${criteria.length}</span>
+                </div>
+              </article>
+            `;
+          }).join('') : `<div class="empty-col">${esc(t().labels.emptyCol)}</div>`;
+
+          return `
+            <div class="kanban-col">
+              <div class="col-header">
+                <div class="col-title-wrap">
+                  <span class="col-dot" style="background:${col.color}"></span>
+                  <span>${esc(t().columns[col.key])}</span>
+                </div>
+                <span class="tab-count">${items.length}</span>
+              </div>
+              <div class="col-body">${cardsHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.ticket-card').forEach(el => {
+          el.addEventListener('click', () => openTicketModal(el.dataset.ticketId));
+        });
+      }
+
+      function renderAgents() {
+        document.getElementById('rosterHeading').textContent = t().headings.roster;
+        document.getElementById('feedHeading').textContent = t().headings.feed;
+
+        const agents = boardData.agents || [];
+        document.getElementById('agentCards').innerHTML = agents.map(ag => {
+          const initials = (ag.name_en || ag.id).split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+          const completed = ag.completed_tickets || [];
+          return `
+            <div class="agent-card">
+              <div class="agent-card-head">
+                <div class="agent-identity">
+                  <div class="agent-avatar" style="background:${esc(ag.color)}">${esc(initials)}</div>
+                  <div>
+                    <div style="font-weight:700;">${esc(pick(ag, 'name'))}</div>
+                    <div style="font-size:12px;color:var(--text-muted);">${esc(pick(ag, 'role'))}</div>
+                  </div>
+                </div>
+                <span class="status-pill st-${esc(ag.status)}">${esc(t().statuses[ag.status] || ag.status)}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:9px;">
+                <span>${esc(t().labels.currentTicket)}: <strong style="color:var(--accent);font-family:ui-monospace,monospace;">${esc(ag.current_ticket || t().labels.none)}</strong></span>
+                <span>${esc(t().labels.completedCount)}: <strong style="color:var(--green);">${completed.length}</strong></span>
+              </div>
+              ${completed.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;">${completed.map(id => `<span class="badge b-sprint">${esc(id)}</span>`).join('')}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        const events = [];
+        agents.forEach(ag => {
+          (ag.activity_log || []).forEach(ev => {
+            events.push({ ...ev, agent: ag });
+          });
+        });
+        events.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
+
+        const feedEl = document.getElementById('activityFeed');
+        if (!events.length) {
+          feedEl.innerHTML = `<div class="empty-col">${esc(t().labels.noActivity)}</div>`;
+          return;
+        }
+        feedEl.innerHTML = events.map(ev => `
+          <div class="activity-item">
+            <div class="activity-meta">
+              <span class="agent-chip">
+                <span class="agent-dot" style="background:${esc(ev.agent.color)}"></span>
+                <strong>${esc(pick(ev.agent, 'name'))}</strong>
+                <span class="badge b-sprint">${esc(ev.ticket_id)}</span>
+              </span>
+              <span style="direction:ltr;">${esc(formatTime(ev.timestamp))}</span>
+            </div>
+            <div>${esc(pick(ev, 'action'))}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderArchitecture() {
+        document.getElementById('archHeading').textContent = t().headings.arch;
+        const agentMap = getAgentMap();
+        const tree = (boardData.system_health && boardData.system_health.component_tree) || [];
+
+        document.getElementById('componentGrid').innerHTML = tree.map(c => {
+          const ag = agentMap[c.owner] || {};
+          return `
+            <div class="comp-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <strong>${esc(pick(c, 'name'))}</strong>
+                <span class="status-pill st-${esc(c.status)}">${esc(t().statuses[c.status] || c.status)}</span>
+              </div>
+              <span class="mono-path">${esc(c.path)}</span>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);">
+                <span>${esc(t().labels.owner)}: ${esc(pick(ag, 'name') || c.owner)}</span>
+                <span class="badge b-sprint">${esc(c.sprint)}</span>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);">
+                  <span>${esc(t().labels.coverage)}</span>
+                  <span>${c.coverage_pct || 0}%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${c.coverage_pct || 0}%"></div></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderGates() {
+        document.getElementById('gatesHeading').textContent = t().headings.gates;
+        document.getElementById('securityHeading').textContent = t().headings.security;
+
+        const gc = t().gateCols;
+        const gateKeys = ['build', 'unit_tests', 'qa_uat', 'security_audit', 'git_push'];
+
+        document.getElementById('gateTable').innerHTML = `
+          <thead>
+            <tr>
+              <th>${esc(gc.sprint)}</th>
+              ${gateKeys.map(k => `<th>${esc(gc[k])}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${(boardData.sprints || []).map(sp => `
+              <tr>
+                <td>
+                  <strong>${esc(sp.id)}</strong>
+                  <div style="font-size:12px;color:var(--text-muted);">${esc(pick(sp, 'name'))}</div>
+                </td>
+                ${gateKeys.map(k => {
+                  const val = (sp.gates && sp.gates[k]) || 'pending';
+                  const icon = val === 'pass' ? '✓ ' : (val === 'fail' ? '✕ ' : '○ ');
+                  return `<td><span class="status-pill st-${esc(val)}">${icon}${esc(t().statuses[val] || val)}</span></td>`;
+                }).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        `;
+
+        document.getElementById('securityList').innerHTML = (boardData.security_checks || []).map(sc => {
+          const icon = sc.status === 'pass' ? '🛡️ ' : '⏳ ';
+          return `
+            <div class="sec-row">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+                  <span class="ticket-id">${esc(sc.id)}</span>
+                  <span class="badge b-sprint">${esc(sc.sprint)}</span>
+                </div>
+                <div>${esc(pick(sc, 'label'))}</div>
+              </div>
+              <span class="status-pill st-${esc(sc.status)}">${icon}${esc(t().statuses[sc.status] || sc.status)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openTicketModal(ticketId) {
+        const tk = (boardData.tickets || []).find(item => item.id === ticketId);
+        if (!tk) return;
+        const ag = getAgentMap()[tk.assignee] || {};
+        const files = tk.files_touched || [];
+
+        document.getElementById('ticketModal').innerHTML = `
+          <div class="modal-head">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <span class="ticket-id" style="font-size:14px;">${esc(tk.id)}</span>
+                <span class="badge b-sprint">${esc(tk.sprint)}</span>
+                <span class="badge b-${esc((tk.priority || 'p1').toLowerCase())}">${esc(tk.priority)}</span>
+                <span class="badge b-${esc((tk.type || 'feature').toLowerCase())}">${esc(t().types[tk.type] || tk.type)}</span>
+              </div>
+              <h2 style="margin:0;font-size:18px;">${esc(pick(tk, 'title'))}</h2>
+            </div>
+            <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">✕</button>
+          </div>
+          <p style="color:var(--text-muted);margin:0 0 14px;">${esc(pick(tk, 'description'))}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;background:var(--surface);padding:12px;border-radius:10px;border:1px solid var(--border);margin-bottom:14px;font-size:13px;">
+            <div><span style="color:var(--text-dim);display:block;font-size:11px;">${esc(t().labels.status)}</span><strong>${esc(t().columns[tk.status] || tk.status)}</strong></div>
+            <div><span style="color:var(--text-dim);display:block;font-size:11px;">${esc(t().labels.owner)}</span><strong>${esc(pick(ag, 'name') || tk.assignee)}</strong></div>
+            <div><span style="color:var(--text-dim);display:block;font-size:11px;">${esc(t().labels.updated)}</span><strong style="direction:ltr;display:inline-block;">${esc(formatTime(tk.updated_at))}</strong></div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <strong style="font-size:13px;">${esc(t().labels.acceptance)}</strong>
+            <ul class="criteria-list">
+              ${(tk.acceptance_criteria || []).map(c => `
+                <li>
+                  <span style="color:${c.done ? 'var(--green)' : 'var(--text-dim)'};font-weight:700;">${c.done ? '✓' : '○'}</span>
+                  <span>${esc(c[currentLang] || c.en)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <div>
+            <strong style="font-size:13px;">${esc(t().labels.files)}</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+              ${files.length ? files.map(f => `<span class="mono-path">${esc(f)}</span>`).join('') : `<span style="color:var(--text-dim);font-size:12px;">${esc(t().labels.noFiles)}</span>`}
+            </div>
+          </div>
+        `;
+
+        document.getElementById('ticketModalBackdrop').classList.add('open');
+        document.getElementById('closeModalBtn').addEventListener('click', closeTicketModal);
+      }
+
+      function closeTicketModal() {
+        document.getElementById('ticketModalBackdrop').classList.remove('open');
+      }
+
+      function switchTab(tab) {
+        currentTab = tab;
+        ['kanban', 'agents', 'architecture', 'gates'].forEach(name => {
+          document.getElementById('view-' + name).classList.toggle('hidden', name !== tab);
+        });
+        renderNavAndFilters();
+      }
+
+      function renderAll() {
+        if (!boardData) return;
+        renderHeader();
+        renderKPIs();
+        renderNavAndFilters();
+        renderSprintBanner();
+        renderKanban();
+        renderAgents();
+        renderArchitecture();
+        renderGates();
+      }
+
+      async function fetchBoard() {
+        const dot = document.getElementById('syncDot');
+        const txt = document.getElementById('syncText');
+        try {
+          if (window.__BOARD_DATA__) {
+            boardData = window.__BOARD_DATA__;
+            dot.className = 'pulse paused';
+            txt.textContent = t().staticMode;
+            renderAll();
+            return;
+          }
+          const res = await fetch('/api/board.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          boardData = await res.json();
+          dot.className = 'pulse';
+          txt.textContent = `${t().liveSync} • ${formatTime(new Date().toISOString())}`;
+          renderAll();
+        } catch (err) {
+          dot.className = 'pulse error';
+          txt.textContent = t().syncError;
+        }
+      }
+
+      // Wire events
+      document.getElementById('langHeBtn').addEventListener('click', () => setLanguage('he'));
+      document.getElementById('langEnBtn').addEventListener('click', () => setLanguage('en'));
+      document.getElementById('refreshBtn').addEventListener('click', fetchBoard);
+      document.querySelectorAll('#tabBar .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById('sprintFilter').addEventListener('change', e => { selectedSprint = e.target.value; renderSprintBanner(); renderKanban(); });
+      document.getElementById('agentFilter').addEventListener('change', e => { selectedAgent = e.target.value; renderKanban(); });
+      document.getElementById('typeFilter').addEventListener('change', e => { selectedType = e.target.value; renderKanban(); });
+      document.getElementById('searchInput').addEventListener('input', e => { searchQuery = e.target.value; renderKanban(); });
+      document.getElementById('ticketModalBackdrop').addEventListener('click', e => {
+        if (e.target.id === 'ticketModalBackdrop') closeTicketModal();
+      });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTicketModal(); });
+
+      applyDirection();
+      fetchBoard();
+      if (!window.__BOARD_DATA__) {
+        setInterval(fetchBoard, 4000);
+      }
+    })();
+  </script>
+</body>
+</html>
