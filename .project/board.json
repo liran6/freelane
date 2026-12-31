@@ -1,0 +1,881 @@
+{
+  "project": {
+    "name": "FreeLane",
+    "package_id": "com.freelane.app",
+    "tagline_en": "Real-Time Israeli Natatz & HOV Lane Assistant",
+    "tagline_he": "עוזר נהיגה בזמן אמת לנתיבי תחבורה ציבורית (נת\"צ) ונתיב פלוס בישראל",
+    "repo_url": "https://github.com/liran6/freelane",
+    "current_sprint": "S0",
+    "updated_at": "2026-12-31T12:13:00Z"
+  },
+  "sprints": [
+    {
+      "id": "S0",
+      "name_en": "Sprint 0: Startup Setup, GitHub Repo & Mission Control",
+      "name_he": "ספרינט 0: הקמת הסטארטאפ, מאגר GitHub ולוח בקרה",
+      "goal_en": "Establish Git/GitHub hygiene, bilingual Mission Control Kanban, and Expo Prebuild (CNG) TypeScript skeleton.",
+      "goal_he": "הקמת Git ו-GitHub, לוח Kanban ודשבורד בקרה דו-לשוני, ושלד Expo Prebuild (CNG) ב-TypeScript.",
+      "status": "Done",
+      "gates": {
+        "build": "pass",
+        "unit_tests": "pass",
+        "qa_uat": "pass",
+        "security_audit": "pass",
+        "git_push": "pass"
+      }
+    },
+    {
+      "id": "S1",
+      "name_en": "Sprint 1: Core Engine, Data Pipeline, 4-Language UI & Simulator",
+      "name_he": "ספרינט 1: מנוע ליבה, צינור דאטה, ממשק ב-4 שפות וסימולטור",
+      "goal_en": "Deliver <5ms RBush + pure-math matcher, hebcal rules engine, Fail-Safe Yellow logic, OSM pipeline, 4-language UI, Night Mode, and Dev Simulator.",
+      "goal_he": "מנוע מרחבי מהיר (<5ms), מנוע חוקים עם לוח שנה עברי, כלל זהב Fail-Safe, סקריפט OSM, ממשק 4 שפות, מצב לילה וסימולטור פיתוח.",
+      "status": "Planned",
+      "gates": {
+        "build": "pending",
+        "unit_tests": "pending",
+        "qa_uat": "pending",
+        "security_audit": "pending",
+        "git_push": "pending"
+      }
+    },
+    {
+      "id": "S2",
+      "name_en": "Sprint 2: Background Service, TTS, Floating Overlay & Supabase Reporting",
+      "name_he": "ספרינט 2: שירות רקע, קריינות TTS, בועה צפה ודיווחים ל-Supabase",
+      "goal_en": "Build Kotlin Foreground Service, draggable Floating Overlay over Waze, Onboarding Wizard, anti-spam TTS, and INSERT-only Supabase reporting.",
+      "goal_he": "שירות רקע ב-Kotlin, בועה צפה מעל Waze, אשף הרשאות, מנוע TTS מוגן ספאם ודיווחי נהגים בלחיצה אחת ל-Supabase.",
+      "status": "Planned",
+      "gates": {
+        "build": "pending",
+        "unit_tests": "pending",
+        "qa_uat": "pending",
+        "security_audit": "pending",
+        "git_push": "pending"
+      }
+    },
+    {
+      "id": "S3",
+      "name_en": "Sprint 3: Android Auto (CarAppService) & Final Hardening",
+      "name_he": "ספרינט 3: Android Auto (CarAppService) והקשחה סופית ל-MVP",
+      "goal_en": "Deliver Kotlin CarAppService with Coolwalk split-screen support, Headless JS bridge for locked screen, DHU UAT, and final security sign-off.",
+      "goal_he": "תמיכה מלאה ב-Android Auto ו-Coolwalk, גשר Headless JS למסך נעול, בדיקות UAT סופיות ואישור אבטחה מלא.",
+      "status": "Planned",
+      "gates": {
+        "build": "pending",
+        "unit_tests": "pending",
+        "qa_uat": "pending",
+        "security_audit": "pending",
+        "git_push": "pending"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "pm_lead",
+      "name_en": "PM / Tech Lead",
+      "name_he": "מנהל מוצר / מוביל טכנולוגי",
+      "role_en": "Sprint orchestration, architecture, Git hygiene & Kanban sync",
+      "role_he": "ניהול ספרינטים, ארכיטקטורה, היגיינת Git וסנכרון לוח הבקרה",
+      "color": "#38bdf8",
+      "status": "idle",
+      "current_ticket": null,
+      "completed_tickets": ["FL-001", "FL-002", "FL-003"],
+      "activity_log": [
+        {
+          "timestamp": "2026-12-31T12:06:00Z",
+          "ticket_id": "FL-001",
+          "action_en": "Created GitHub repository liran6/freelane, initialized local Git repo, and enforced strict .gitignore.",
+          "action_he": "יצר את המאגר liran6/freelane ב-GitHub, אתחל Git מקומי והגדיר קובץ .gitignore קשיח."
+        },
+        {
+          "timestamp": "2026-12-31T12:08:00Z",
+          "ticket_id": "FL-002",
+          "action_en": "Authored bilingual .project/board.json with 27 tickets across Sprints 0-3 and full DoD gates.",
+          "action_he": "יצר את קובץ .project/board.json הדו-לשוני עם 27 משימות לספרינטים 0–3 ושערי איכות DoD."
+        },
+        {
+          "timestamp": "2026-12-31T12:10:00Z",
+          "ticket_id": "FL-003",
+          "action_en": "Built zero-dependency dark-mode bilingual RTL/LTR Mission Control Dashboard (dashboard/index.html + dashboard/server.js).",
+          "action_he": "בנה דשבורד בקרה ו-Kanban מקומי במצב כהה ללא תלויות עם תמיכה מלאה בעברית/אנגלית ו-RTL/LTR."
+        }
+      ]
+    },
+    {
+      "id": "core_mobile",
+      "name_en": "Core & Mobile Dev",
+      "name_he": "מפתח ליבה ומובייל",
+      "role_en": "Expo Prebuild (CNG), TypeScript engine, RBush, UI, i18n & Simulator",
+      "role_he": "Expo Prebuild (CNG), מנוע TypeScript, RBush, ממשק, 4 שפות וסימולטור",
+      "color": "#22c55e",
+      "status": "idle",
+      "current_ticket": null,
+      "completed_tickets": ["FL-004"],
+      "activity_log": [
+        {
+          "timestamp": "2026-12-31T12:10:30Z",
+          "ticket_id": "FL-004",
+          "action_en": "Scaffolded Expo Prebuild (CNG) strict TypeScript structure, Jest harness, and core domain types.",
+          "action_he": "הקים שלד Expo Prebuild (CNG) ב-TypeScript במצב Strict, תשתית Jest וטיפוסי ליבה."
+        }
+      ]
+    },
+    {
+      "id": "native_android",
+      "name_en": "Native Android Dev",
+      "name_he": "מפתח Android נייטיב",
+      "role_en": "Kotlin Foreground Service, Floating Overlay Pill & Android Auto CarAppService",
+      "role_he": "שירות רקע ב-Kotlin, בועה צפה מעל Waze ו-Android Auto CarAppService",
+      "color": "#a855f7",
+      "status": "idle",
+      "current_ticket": null,
+      "completed_tickets": [],
+      "activity_log": []
+    },
+    {
+      "id": "data_ops",
+      "name_en": "Data & Ops Engineer",
+      "name_he": "מהנדס דאטה ותפעול",
+      "role_en": "OSM Overpass fetcher, overrides.json, OTA updater, Supabase RLS & Actions",
+      "role_he": "שליפת נתוני OSM Overpass, מיזוג overrides.json, עדכוני OTA ו-Supabase RLS",
+      "color": "#f59e0b",
+      "status": "idle",
+      "current_ticket": null,
+      "completed_tickets": [],
+      "activity_log": []
+    },
+    {
+      "id": "qa_uat",
+      "name_en": "QA & UAT Lead",
+      "name_he": "מוביל QA ו-UAT",
+      "role_en": "Jest unit tests, synthetic GPS routes, performance benchmarks & Sprint UAT",
+      "role_he": "בדיקות יחידה ב-Jest, מסלולי GPS סינתטיים, מדידות ביצועים ובדיקות UAT",
+      "color": "#ec4899",
+      "status": "idle",
+      "current_ticket": null,
+      "completed_tickets": ["FL-005"],
+      "activity_log": [
+        {
+          "timestamp": "2026-12-31T12:12:14Z",
+          "ticket_id": "FL-005",
+          "action_en": "Verified dashboard HTTP 200 endpoints, strict TypeScript typecheck (0 errors), and Jest smoke suite (3/3 passed).",
+          "action_he": "אימת נתיבי HTTP 200 בדשבורד, בדיקת טיפוסים TypeScript (0 שגיאות) ובדיקות עשן ב-Jest (3/3 עברו)."
+        }
+      ]
+    },
+    {
+      "id": "security_privacy",
+      "name_en": "Security & Privacy",
+      "name_he": "אבטחה ופרטיות",
+      "role_en": "Zero-secrets audit, Privacy by Design, minimal permissions & RLS verification",
+      "role_he": "ביקורת אפס-סודות, פרטיות מהיסוד, מינימום הרשאות ואימות מדיניות RLS",
+      "color": "#ef4444",
+      "status": "idle",
+      "current_ticket": null,
+      "completed_tickets": ["FL-006"],
+      "activity_log": [
+        {
+          "timestamp": "2026-12-31T12:13:00Z",
+          "ticket_id": "FL-006",
+          "action_en": "Signed off Sprint 0 Security Gate: zero hardcoded secrets, strict .gitignore verified, Privacy-by-Design checklist published.",
+          "action_he": "אישר שער אבטחה לספרינט 0: אפס סודות בקוד, .gitignore קשיח מאומת וצ'קליסט פרטיות מהיסוד פורסם."
+        }
+      ]
+    }
+  ],
+  "tickets": [
+    {
+      "id": "FL-001",
+      "title_en": "Initialize Git repo, strict .gitignore & GitHub remote",
+      "title_he": "אתחול Git, קובץ .gitignore קשיח וחיבור למאגר GitHub",
+      "description_en": "Initialize local Git repository on main branch, add strict .gitignore blocking secrets/env/node_modules/build artifacts, and link to liran6/freelane.",
+      "description_he": "אתחול מאגר Git מקומי בענף main, יצירת .gitignore קשיח החוסם סודות, קובצי .env ותוצרי בנייה, וחיבור למאגר liran6/freelane.",
+      "sprint": "S0",
+      "status": "Done",
+      "assignee": "pm_lead",
+      "priority": "P0",
+      "type": "Infra",
+      "acceptance_criteria": [
+        { "en": "GitHub repository liran6/freelane created and linked as origin", "he": "המאגר liran6/freelane נוצר ב-GitHub וחובר כ-origin", "done": true },
+        { "en": "Strict .gitignore covers .env, keystores, node_modules, android/ios builds", "he": "קובץ .gitignore מכסה .env, מפתחות חתימה, node_modules ותוצרי בנייה", "done": true }
+      ],
+      "files_touched": [".gitignore"],
+      "updated_at": "2026-12-31T12:06:00Z"
+    },
+    {
+      "id": "FL-002",
+      "title_en": "Create .project/board.json Single Source of Truth",
+      "title_he": "יצירת מקור האמת .project/board.json עם תכנית עבודה דו-לשונית",
+      "description_en": "Populate full bilingual backlog for Sprints 0-3, agent roster, component architecture tree, and QA/Security gates.",
+      "description_he": "אכלוס תכנית עבודה מלאה דו-לשונית לספרינטים 0–3, צוות הסוכנים, עץ רכיבי המערכת ושערי QA ואבטחה.",
+      "sprint": "S0",
+      "status": "Done",
+      "assignee": "pm_lead",
+      "priority": "P0",
+      "type": "Infra",
+      "acceptance_criteria": [
+        { "en": "All Sprint 0-3 tickets have title_en, title_he, assignee, priority, type, and criteria", "he": "לכל משימות ספרינטים 0–3 יש כותרות בעברית ובאנגלית, אחראי, עדיפות וקריטריוני קבלה", "done": true },
+        { "en": "Valid JSON schema consumed directly by dashboard/", "he": "סכימת JSON תקינה הנקראת ישירות על ידי הדשבורד", "done": true }
+      ],
+      "files_touched": [".project/board.json"],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-003",
+      "title_en": "Build bilingual RTL/LTR Mission Control Dashboard",
+      "title_he": "בניית לוח בקרה ו-Kanban מקומי דו-לשוני (RTL/LTR)",
+      "description_en": "Create zero-dependency dark-mode web dashboard (dashboard/index.html + dashboard/server.js) with dynamic Hebrew/English toggle, RTL/LTR layout switching, Kanban filters, Agent Roster, Component Tree, and QA/Security Gate Tracker.",
+      "description_he": "בניית דשבורד מקומי במצב כהה ללא תלויות חיצוניות עם מתג עברית/אנגלית ומעבר RTL/LTR מלא, סינון לפי ספרינט וסוכן, יומן פעילות, עץ ארכיטקטורה ומעקב שערי איכות ואבטחה.",
+      "sprint": "S0",
+      "status": "Done",
+      "assignee": "pm_lead",
+      "priority": "P0",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Defaults to Hebrew (RTL), persists language toggle in localStorage", "he": "נפתח כברירת מחדל בעברית (RTL) ושומר את בחירת השפה ב-localStorage", "done": true },
+        { "en": "Auto-refreshes live from .project/board.json via zero-dependency Node server", "he": "מתרענן אוטומטית מקובץ .project/board.json דרך שרת Node ללא תלויות", "done": true },
+        { "en": "Displays Kanban, Agent Activity Feed, Component Tree, and QA/Security Gate Tracker", "he": "מציג לוח Kanban, פיד סוכנים, עץ ארכיטקטורה ושערי QA ואבטחה", "done": true }
+      ],
+      "files_touched": ["dashboard/index.html", "dashboard/server.js"],
+      "updated_at": "2026-12-31T12:10:00Z"
+    },
+    {
+      "id": "FL-004",
+      "title_en": "Scaffold Expo Prebuild (CNG) TypeScript strict project",
+      "title_he": "הקמת שלד Expo Prebuild (CNG) ב-TypeScript במצב Strict",
+      "description_en": "Initialize Expo Prebuild (CNG) configuration for com.freelane.app, strict tsconfig.json, Jest + ts-jest test harness, and modular src/ architecture.",
+      "description_he": "אתחול תצורת Expo Prebuild עבור com.freelane.app, קובץ tsconfig.json קשיח, תשתית בדיקות Jest ומבנה תיקיות מודולרי ב-src/.",
+      "sprint": "S0",
+      "status": "Done",
+      "assignee": "core_mobile",
+      "priority": "P0",
+      "type": "Infra",
+      "acceptance_criteria": [
+        { "en": "package.json configured for Expo CNG, TypeScript strict mode, and Jest", "he": "קובץ package.json מוגדר ל-Expo CNG, TypeScript Strict ו-Jest", "done": true },
+        { "en": "app.config.ts defines Android package com.freelane.app and iOS bundleIdentifier", "he": "קובץ app.config.ts מגדיר מזהה חבילה com.freelane.app", "done": true },
+        { "en": "Clean README.md and directory structure for engine, data, i18n, UI, native modules", "he": "קובץ README.md ומבנה תיקיות מסודר למנוע, דאטה, תרגום, UI ומודולים נייטיביים", "done": true }
+      ],
+      "files_touched": ["package.json", "app.config.ts", "tsconfig.json", "jest.config.js", "src/types/lane.ts", "src/App.ts", "README.md"],
+      "updated_at": "2026-12-31T12:10:30Z"
+    },
+    {
+      "id": "FL-005",
+      "title_en": "Sprint 0 QA & Smoke Verification",
+      "title_he": "בדיקות עשן ואימות QA לספרינט 0",
+      "description_en": "Validate board.json schema, verify dashboard server HTTP endpoints, run TypeScript compiler check, and pass baseline Jest smoke test.",
+      "description_he": "אימות סכימת board.json, בדיקת נתיבי HTTP של שרת הדשבורד, בדיקת קומפילציית TypeScript ומעבר בדיקת עשן ב-Jest.",
+      "sprint": "S0",
+      "status": "Done",
+      "assignee": "qa_uat",
+      "priority": "P0",
+      "type": "QA",
+      "acceptance_criteria": [
+        { "en": "Dashboard serves HTML and /api/board.json with HTTP 200", "he": "שרת הדשבורד מגיש את הממשק ואת /api/board.json בסטטוס 200", "done": true },
+        { "en": "TypeScript typecheck and Jest baseline smoke tests pass 100%", "he": "בדיקת טיפוסים ב-TypeScript ובדיקות עשן ב-Jest עוברות ב-100%", "done": true }
+      ],
+      "files_touched": ["__tests__/sprint0.smoke.test.ts"],
+      "updated_at": "2026-12-31T12:12:14Z"
+    },
+    {
+      "id": "FL-006",
+      "title_en": "Sprint 0 Security & Repo Hygiene Audit",
+      "title_he": "ביקורת אבטחה והיגיינת מאגר לספרינט 0",
+      "description_en": "Audit repository for zero hardcoded secrets, verify .gitignore blocks env/keystores, and confirm zero telemetry/tracking packages.",
+      "description_he": "בדיקת אפס סודות בקוד, אימות חסימת קובצי סביבה ומפתחות ב-.gitignore, ואימות היעדר ספריות מעקב.",
+      "sprint": "S0",
+      "status": "Done",
+      "assignee": "security_privacy",
+      "priority": "P0",
+      "type": "Security",
+      "acceptance_criteria": [
+        { "en": "Zero secrets or tokens tracked in Git history or working tree", "he": "אפס סודות או טוקנים במאגר ובקבצי העבודה", "done": true },
+        { "en": "Privacy-by-Design baseline documented and verified", "he": "עקרונות פרטיות מהיסוד מתועדים ומאומתים", "done": true }
+      ],
+      "files_touched": [".gitignore", "docs/SECURITY_CHECKLIST.md"],
+      "updated_at": "2026-12-31T12:13:00Z"
+    },
+    {
+      "id": "FL-101",
+      "title_en": "Build Israel OSM Overpass extractor, overrides.json & <300KB minifier",
+      "title_he": "בניית סקריפט שליפת OSM לכל ישראל, מיזוג overrides.json וכיווץ ל-<300KB",
+      "description_en": "Fetch all Israeli Natatz and HOV ways from OSM Overpass API, merge curated Gush Dan overrides.json (Ayalon, Namir, La Guardia, Begin, Highway 2/1), and output minified GeoJSON under 300KB.",
+      "description_he": "שליפת כלל נתיבי הנת\"צ והנתיב פלוס בישראל מ-OSM Overpass, מיזוג overrides.json עם צירי גוש דן המרכזיים, ויצירת GeoJSON מכווץ מתחת ל-300KB.",
+      "sprint": "S1",
+      "status": "To Do",
+      "assignee": "data_ops",
+      "priority": "P0",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Script produces valid minified GeoJSON strictly under 300KB", "he": "הסקריפט מפיק GeoJSON תקין ומכווץ מתחת ל-300KB", "done": false },
+        { "en": "Pre-populated overrides.json covers Tel Aviv / Gush Dan key arteries", "he": "קובץ overrides.json כולל את צירי המפתח של תל אביב וגוש דן", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-102",
+      "title_en": "Implement daily GitHub OTA dataset updater with local fallback",
+      "title_he": "מימוש מנגנון עדכון OTA יומי מ-GitHub עם גיבוי מקומי מובנה",
+      "description_en": "Download latest minified dataset from GitHub raw/releases daily with schema validation, atomic storage, and instant fallback to bundled GeoJSON.",
+      "description_he": "הורדה יומית של קובץ הנתונים המכווץ מ-GitHub עם אימות תקינות, שמירה אטומית ונסיגה מיידית לקובץ המובנה במקרה תקלה.",
+      "sprint": "S1",
+      "status": "To Do",
+      "assignee": "data_ops",
+      "priority": "P1",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Zero-cost OTA fetch validates JSON structure before replacing local cache", "he": "עדכון OTA חינמי מאמת את מבנה ה-JSON לפני החלפת המטמון המקומי", "done": false },
+        { "en": "Works 100% offline using bundled dataset fallback", "he": "פועל ב-100% אופליין באמצעות קובץ גיבוי מובנה", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-103",
+      "title_en": "Build RBush R-Tree spatial index & zero-allocation math matcher",
+      "title_he": "בניית אינדקס מרחבי RBush ומנוע התאמת מקטעים במתמטיקה טהורה (<5ms)",
+      "description_en": "Load GeoJSON once into RBush R-Tree, query 300m bounding box per GPS tick, and compute point-to-segment distance and bearing using zero-allocation pure TypeScript math (no Turf.js in hot loop).",
+      "description_he": "טעינה חד-פעמית של GeoJSON ל-RBush, שליפת מקטעים בטווח 300 מטר וחישוב מרחק וכיוון נסיעה במתמטיקה טהורה ללא Turf.js בלולאה החמה.",
+      "sprint": "S1",
+      "status": "To Do",
+      "assignee": "core_mobile",
+      "priority": "P0",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Average GPS tick processing strictly under 5ms on full Israel dataset", "he": "זמן עיבוד ממוצע ל-GPS tick מתחת ל-5ms על כלל מאגר ישראל", "done": false },
+        { "en": "No Turf.js imports anywhere in hot loop modules", "he": "ללא שימוש ב-Turf.js בלולאת העיבוד בזמן אמת", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-104",
+      "title_en": "Implement Bearing Filter (>35°), Hysteresis, GPS Loss & Auto-Sleep",
+      "title_he": "מימוש סינון כיוון (>35°), היסטרזיס (2-3 קריאות), אובדן GPS ושינה אוטומטית",
+      "description_en": "Prevent overpass false matches (e.g. La Guardia over Ayalon) via 35-degree bearing filter, require 2-3 consecutive ticks before switching state, handle GPS accuracy >50m or >10s stale timeout, and throttle polling when <5 km/h for >5 min.",
+      "description_he": "מניעת זיהוי שגוי בגשרים ומחלפים באמצעות סינון זווית 35°, היסטרזיס למניעת הבהוב, מצב המתנה באובדן GPS וחסכון בסוללה בעמידה ממושכת.",
+      "sprint": "S1",
+      "status": "To Do",
+      "assignee": "core_mobile",
+      "priority": "P0",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Segments deviating >35° from heading are ignored", "he": "מקטעים הסוטים ביותר מ-35° מכיוון הנסיעה מסוננים החוצה", "done": false },
+        { "en": "2-3 consecutive ticks required before UI status transition", "he": "נדרשות 2–3 קריאות עוקבות לפני החלפת סטטוס בממשק", "done": false },
+        { "en": "GPS accuracy >50m or >10s gap transitions cleanly to Waiting for GPS", "he": "דיוק >50 מטר או נתק >10 שניות מעבירים למצב המתנה ל-GPS", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-105",
+      "title_en": "Build Asia/Jerusalem Rules Engine, cached hebcal & Fail-Safe Yellow",
+      "title_he": "מנוע חוקים בשעון Asia/Jerusalem, מטמון לוח עברי (hebcal) וכלל Fail-Safe",
+      "description_en": "Evaluate lane schedules strictly in Asia/Jerusalem timezone, cache hebcal day-type once per day (holiday_eve=friday, holiday=saturday), and enforce No False Greens (missing schedule -> Yellow Warning).",
+      "description_he": "הערכת שעות פעילות אך ורק באזור זמן Asia/Jerusalem, חישוב יום עברי פעם ביום (ערב חג = שישי, חג = שבת) ואכיפת כלל אפס-ירוק-שגוי.",
+      "sprint": "S1",
+      "status": "To Do",
+      "assignee": "core_mobile",
+      "priority": "P0",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Never returns Green when schedule hours are missing or unparseable", "he": "לעולם לא מחזיר ירוק כשאין שעות פעילות מוגדרות — מחזיר אזהרה צהובה", "done": false },
+        { "en": "hebcal day-type computed once per day and refreshed at Jerusalem midnight", "he": "סוג היום העברי מחושב פעם ביום ומתרענן בחצות שעון ישראל", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-106",
+      "title_en": "Implement 4-language i18n (he/en/ru/ar), RTL/LTR & road name fallback",
+      "title_he": "תמיכה ב-4 שפות (עברית, אנגלית, רוסית, ערבית), RTL/LTR ונסיגת שמות כבישים",
+      "description_en": "Add JSON translation catalogs for visual strings and separate natural TTS strings across he, en, ru, ar; persist user language override; handle RTL/LTR switch cleanly; implement name[userLang] -> name['en'] -> name['he'].",
+      "description_he": "קובצי תרגום נפרדים למסך ולקריינות ב-4 שפות, שמירת העדפת שפה, מעבר RTL/LTR תקין ושרשרת נסיגה לשמות כבישים.",
+      "sprint": "S1",
+      "status": "To Do",
+      "assignee": "core_mobile",
+      "priority": "P1",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "All UI strings externalized into he/en/ru/ar JSON files", "he": "כל מחרוזות הממשק מופרדות לקובצי JSON ב-4 שפות", "done": false },
+        { "en": "Road name fallback chain verified for missing translations", "he": "שרשרת הנסיגה לשמות כבישים מאומתת למקרי חוסר תרגום", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-107",
+      "title_en": "Build 4-State Traffic-Light UI, Auto Night Mode, Clickwrap & Settings",
+      "title_he": "ממשק רמזור ב-4 מצבים, מצב לילה אוטומטי, מסך אישור משפטי (Clickwrap) והגדרות",
+      "description_en": "Glanceable high-contrast driving UI (Green, Yellow, Red with countdown <60m, Gray neutral), automatic anti-glare Night Mode, mandatory Clickwrap Terms acceptance (termsAcceptedVersion: 1.0), and Settings screen.",
+      "description_he": "מסך נהיגה קריא במבט חטוף ב-4 צבעים, מצב לילה מונע סנוור, מסך תנאי שימוש מחייב בהפעלה ראשונה (v1.0) ומסך הגדרות.",
+      "sprint": "S1",
+      "status": "To Do",
+      "assignee": "core_mobile",
+      "priority": "P0",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Active unchecked Clickwrap checkbox blocks app entry until explicitly accepted", "he": "תיבת סימון לא מסומנת מראש חוסמת כניסה לאפליקציה עד לאישור אקטיבי", "done": false },
+        { "en": "Night Mode dims background with high-contrast colored border and icon", "he": "מצב לילה מעמעם רקע עם מסגרת ואייקון בניגודיות גבוהה", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-108",
+      "title_en": "Build Hidden Dev/QA Simulator (Mock GPS routes + time/holiday override)",
+      "title_he": "סימולטור פיתוח ו-QA מוסתר (מסלולי GPS מדומים + עקיפת שעה/חג)",
+      "description_en": "Accessible from Settings to replay synthetic GPS routes (La Guardia bridge over Ayalon, Ayalon South, Namir Road) with overridden date, time, and holiday flags.",
+      "description_he": "נגיש ממסך ההגדרות להרצת מסלולי GPS מדומים (גשר לה גוארדיה מעל איילון, איילון דרום, דרך נמיר) עם שליטה בתאריך, שעה וחג.",
+      "sprint": "S1",
+      "status": "To Do",
+      "assignee": "core_mobile",
+      "priority": "P1",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Replays at least 3 realistic Gush Dan routes including overpass crossing", "he": "מריץ לפחות 3 מסלולי גוש דן מציאותיים כולל חציית גשר לה גוארדיה", "done": false },
+        { "en": "Allows overriding Jerusalem time and holiday day-type in real time", "he": "מאפשר עקיפת שעה בישראל וסוג יום/חג בזמן אמת", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-109",
+      "title_en": "Write Jest Unit Test Suite (rules, hebcal, overpass, hysteresis, <5ms)",
+      "title_he": "כתיבת חבילת בדיקות יחידה ב-Jest (חוקים, חגים, גשרים, היסטרזיס, <5ms)",
+      "description_en": "Comprehensive unit tests covering all weekday/Friday/Shabbat/holiday/holiday-eve scenarios, Fail-Safe Yellow, La Guardia overpass rejection, hysteresis anti-flicker, GPS timeout, and <5ms tick benchmark.",
+      "description_he": "בדיקות מקיפות לכל ימות השבוע, ערבי חג וחגים, כלל Fail-Safe, דחיית גשרים, מניעת הבהוב ומדידת ביצועים מתחת ל-5ms.",
+      "sprint": "S1",
+      "status": "To Do",
+      "assignee": "qa_uat",
+      "priority": "P0",
+      "type": "QA",
+      "acceptance_criteria": [
+        { "en": "100% pass rate on rules engine, spatial math, bearing, hysteresis, and i18n tests", "he": "100% הצלחה בכל בדיקות מנוע החוקים, המתמטיקה המרחבית והתרגום", "done": false },
+        { "en": "Automated benchmark confirms <5ms per GPS tick", "he": "מדידת ביצועים אוטומטית מאשרת <5ms לקריאת GPS", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-110",
+      "title_en": "Sprint 1 Formal UAT Sign-off",
+      "title_he": "בדיקות קבלה (UAT) רשמיות וחתימה לספרינט 1",
+      "description_en": "Execute end-to-end synthetic driving scenarios through the simulator verifying all 4 visual states, 4 languages, Night Mode, and Clickwrap gate.",
+      "description_he": "הרצת תרחישי נהיגה מלאים בסימולטור לאימות 4 מצבי הצבע, 4 השפות, מצב לילה ומסך האישור המשפטי.",
+      "sprint": "S1",
+      "status": "To Do",
+      "assignee": "qa_uat",
+      "priority": "P0",
+      "type": "UAT",
+      "acceptance_criteria": [
+        { "en": "All UAT scenarios pass with zero False Greens", "he": "כל תרחישי ה-UAT עוברים עם אפס מצבים של ירוק שגוי", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-111",
+      "title_en": "Sprint 1 Security & Privacy Audit",
+      "title_he": "ביקורת אבטחה ופרטיות לספרינט 1",
+      "description_en": "Verify zero background location persistence/transmission, zero hardcoded keys, and strict Clickwrap terms enforcement.",
+      "description_he": "אימות אפס שמירה או שליחה של היסטוריית מיקום, אפס סודות בקוד ואכיפת תנאי השימוש.",
+      "sprint": "S1",
+      "status": "To Do",
+      "assignee": "security_privacy",
+      "priority": "P0",
+      "type": "Security",
+      "acceptance_criteria": [
+        { "en": "Zero outbound network calls during live GPS matching loop", "he": "אפס קריאות רשת יוצאות בלולאת ה-GPS החיה", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-201",
+      "title_en": "Build Kotlin Foreground Service for reliable GPS over Waze",
+      "title_he": "בניית שירות רקע (Foreground Service) ב-Kotlin להרצת GPS אמינה מעל Waze",
+      "description_en": "Native Android Kotlin Foreground Service (location type) with clean persistent notification keeping GPS and rules evaluation alive while Waze is foregrounded.",
+      "description_he": "שירות רקע נייטיבי ב-Kotlin עם התראה קבועה נקייה השומרת על ה-GPS ומנוע החוקים פעילים בזמן ש-Waze פתוח.",
+      "sprint": "S2",
+      "status": "Backlog",
+      "assignee": "native_android",
+      "priority": "P0",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Service survives backgrounding with Waze active and clean stop button", "he": "השירות נשאר פעיל ברקע לצד Waze וכולל כפתור עצירה נקי", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-202",
+      "title_en": "Build Kotlin Floating Overlay Pill (SYSTEM_ALERT_WINDOW)",
+      "title_he": "בניית בועה צפה ב-Kotlin (SYSTEM_ALERT_WINDOW) להצגה מעל Waze",
+      "description_en": "Compact draggable color-coded floating pill rendered over Waze, updated exclusively on state diffs.",
+      "description_he": "בועה צפה קומפקטית וניתנת לגרירה בצבעי רמזור מעל Waze, המתעדכנת אך ורק בשינוי סטטוס.",
+      "sprint": "S2",
+      "status": "Backlog",
+      "assignee": "native_android",
+      "priority": "P0",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Pill renders over Waze, drags smoothly, and taps back into FreeLane", "he": "הבועה מוצגת מעל Waze, נגררת חלקה ולחיצה עליה פותחת את FreeLane", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-203",
+      "title_en": "Build Permissions Onboarding Wizard",
+      "title_he": "בניית אשף הרשאות מודרך (Onboarding Wizard)",
+      "description_en": "Step-by-step wizard explaining and requesting Background Location, Notifications, Overlay permission, and Battery Optimization exemption.",
+      "description_he": "אשף צעד-אחר-צעד המסביר ומבקש מיקום ברקע, התראות, הצגה מעל אפליקציות והחרגה מאופטימיזציית סוללה.",
+      "sprint": "S2",
+      "status": "Backlog",
+      "assignee": "core_mobile",
+      "priority": "P0",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Detects granted vs missing permissions and deep-links to Android settings", "he": "מזהה הרשאות קיימות וחסרות ומפנה ישירות להגדרות Android", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-204",
+      "title_en": "Implement 4-language TTS Engine (Anti-Spam, Ducking, Call-Aware)",
+      "title_he": "מימוש מנוע קריינות TTS ב-4 שפות (מניעת ספאם, הנמכת מוזיקה ומודעות לשיחות)",
+      "description_en": "Natural TTS phrases separate from visual text, 60s per-segment cooldown, quick mute toggle, Audio Ducking over Waze/Spotify, automatic mute during calls, and missing voice pack fallback chime.",
+      "description_he": "ניסוחי קריינות טבעיים נפרדים, צינון של 60 שניות למקטע, השתקה מהירה, הנמכת שמע מעל Waze/Spotify, השתקה בשיחה ובדיקת חבילת קול.",
+      "sprint": "S2",
+      "status": "Backlog",
+      "assignee": "core_mobile",
+      "priority": "P1",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Announces once per segment entry/change with 60s anti-spam cooldown", "he": "מקריא פעם אחת בכניסה או שינוי סטטוס עם צינון 60 שניות", "done": false },
+        { "en": "Auto-mutes during active phone call and checks missing TTS voice pack", "he": "משתיק אוטומטית בשיחת טלפון ובודק זמינות חבילת קול בשפה הנבחרת", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-205",
+      "title_en": "Create Supabase Schema, INSERT-only RLS & GitHub Actions Report Manager",
+      "title_he": "בניית סכימת Supabase, מדיניות RLS (הכנסה בלבד) ותבנית GitHub Actions לניהול דיווחים",
+      "description_en": "Author SQL schema with strict INSERT-only RLS + rate limiting for anonymous crowd reports, plus GitHub Actions workflow blueprint to triage reports into overrides.json PRs.",
+      "description_he": "סכימת SQL עם RLS להוספה בלבד והגבלת קצב לדיווחים אנונימיים, ותבנית GitHub Actions לריכוז דיווחים לעדכוני overrides.json.",
+      "sprint": "S2",
+      "status": "Backlog",
+      "assignee": "data_ops",
+      "priority": "P1",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "RLS forbids SELECT/UPDATE/DELETE for anon role; INSERT validated & rate-limited", "he": "מדיניות RLS חוסמת קריאה/עדכון/מחיקה ומאפשרת INSERT מבוקר בלבד", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-206",
+      "title_en": "Implement One-Tap Crowdsourced Reporting UI",
+      "title_he": "ממשק דיווח נהגים בלחיצה אחת עם בחירת סיבה ב-5 שניות",
+      "description_en": "Single large button capturing GPS, bearing, timestamp, and segmentId with optional 5-second quick-reason chips (Wrong Hours / No Natatz Here / Different HOV) posting to Supabase.",
+      "description_he": "כפתור גדול יחיד הלוכד מיקום, כיוון, זמן ומזהה מקטע עם בחירת סיבה מהירה ב-5 שניות ושליחה ל-Supabase.",
+      "sprint": "S2",
+      "status": "Backlog",
+      "assignee": "core_mobile",
+      "priority": "P1",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Submits payload with zero PII or device identifiers", "he": "שולח דיווח ללא כל מידע מזהה אישי או מזהה מכשיר", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-207",
+      "title_en": "Sprint 2 Integration Tests & Android Build Verification",
+      "title_he": "בדיקות אינטגרציה ואימות בניית Android APK לספרינט 2",
+      "description_en": "Verify Expo CNG prebuild generates valid Android project with Kotlin modules and Gradle compiles cleanly.",
+      "description_he": "אימות ש-Expo Prebuild מפיק פרויקט Android תקין עם מודולי Kotlin ושבניית Gradle עוברת נקי.",
+      "sprint": "S2",
+      "status": "Backlog",
+      "assignee": "qa_uat",
+      "priority": "P0",
+      "type": "QA",
+      "acceptance_criteria": [
+        { "en": "All unit tests and Android Gradle debug APK build pass cleanly", "he": "כל בדיקות היחידה ובניית ה-APK עוברות בהצלחה", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-208",
+      "title_en": "Sprint 2 Formal UAT Sign-off",
+      "title_he": "בדיקות קבלה (UAT) רשמיות לספרינט 2",
+      "description_en": "Validate Foreground Service lifecycle, Overlay Pill rendering, TTS cooldown/ducking, Onboarding flow, and Report submission.",
+      "description_he": "אימות שירות הרקע, הבועה הצפה, מניעת ספאם ב-TTS, אשף ההרשאות ושליחת דיווחים.",
+      "sprint": "S2",
+      "status": "Backlog",
+      "assignee": "qa_uat",
+      "priority": "P0",
+      "type": "UAT",
+      "acceptance_criteria": [
+        { "en": "All Sprint 2 UAT checklist scenarios signed off", "he": "כל תרחישי ה-UAT של ספרינט 2 מאושרים", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-209",
+      "title_en": "Sprint 2 Security Audit (Manifest Permissions & Supabase RLS)",
+      "title_he": "ביקורת אבטחה לספרינט 2 (הרשאות Manifest ומדיניות Supabase RLS)",
+      "description_en": "Audit AndroidManifest.xml for strictly minimal permissions, verify no secrets in client bundle, and validate Supabase RLS SQL.",
+      "description_he": "ביקורת הרשאות מינימליות ב-AndroidManifest.xml, וידוא היעדר סודות בחבילה ואימות חוקי RLS.",
+      "sprint": "S2",
+      "status": "Backlog",
+      "assignee": "security_privacy",
+      "priority": "P0",
+      "type": "Security",
+      "acceptance_criteria": [
+        { "en": "Only strictly required permissions declared in AndroidManifest.xml", "he": "רק ההרשאות ההכרחיות בלבד מוצהרות ב-AndroidManifest.xml", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-301",
+      "title_en": "Implement Android Auto CarAppService with Coolwalk split-screen",
+      "title_he": "מימוש Android Auto CarAppService עם תמיכה בפיצול מסך Coolwalk",
+      "description_en": "Build native Kotlin CarAppService using androidx.car.app library providing glanceable lane status card compatible with Coolwalk dashboard.",
+      "description_he": "בניית שירות CarAppService נייטיבי ב-Kotlin המציג כרטיס סטטוס נתיב קריא ותואם למסך מפוצל Coolwalk.",
+      "sprint": "S3",
+      "status": "Backlog",
+      "assignee": "native_android",
+      "priority": "P0",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Renders live Green/Yellow/Red/Neutral card in Android Auto Coolwalk", "he": "מציג כרטיס סטטוס חי (ירוק/צהוב/אדום/אפור) ב-Android Auto Coolwalk", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-302",
+      "title_en": "Connect Headless JS / Shared Service bridge for locked phone screen",
+      "title_he": "חיבור גשר Headless JS ושירות משותף לעבודה עם מסך טלפון נעול",
+      "description_en": "Share real-time lane status state between Kotlin Foreground Service, Headless JS engine, Floating Overlay, and CarAppService even when phone screen is locked.",
+      "description_he": "שיתוף סטטוס נתיב בזמן אמת בין שירות הרקע, מנוע Headless JS, הבועה הצפה ו-Android Auto גם כשהמסך נעול.",
+      "sprint": "S3",
+      "status": "Backlog",
+      "assignee": "native_android",
+      "priority": "P0",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Android Auto card updates smoothly while phone screen is turned off", "he": "כרטיס Android Auto מתעדכן ברציפות גם כשמסך הטלפון כבוי", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-303",
+      "title_en": "Implement State-Diffing Dispatcher across UI, Overlay, TTS & Auto",
+      "title_he": "מפיץ State-Diffing מסונכרן לממשק, בועה צפה, TTS ו-Android Auto",
+      "description_en": "Centralized state-diffing publisher ensuring downstream surfaces only receive updates when status, road name, or active note actually changes.",
+      "description_he": "מפיץ מרכזי המעביר עדכונים לממשקים אך ורק כאשר הסטטוס, שם הכביש או ההערה הפעילה השתנו בפועל.",
+      "sprint": "S3",
+      "status": "Backlog",
+      "assignee": "core_mobile",
+      "priority": "P1",
+      "type": "Feature",
+      "acceptance_criteria": [
+        { "en": "Zero redundant bridge calls when GPS tick produces identical lane state", "he": "אפס קריאות גשר מיותרות כשאין שינוי בסטטוס הנתיב", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-304",
+      "title_en": "Final End-to-End UAT & Android Auto DHU Testing Guide",
+      "title_he": "בדיקות UAT מקצה-לקצה ומדריך בדיקה ב-Android Auto DHU",
+      "description_en": "Execute full MVP regression UAT and provide step-by-step Desktop Head Unit (DHU) verification guide in Hebrew.",
+      "description_he": "הרצת בדיקות קבלה סופיות לכל ה-MVP ומדריך צעד-אחר-צעד לבדיקה מול Desktop Head Unit (DHU).",
+      "sprint": "S3",
+      "status": "Backlog",
+      "assignee": "qa_uat",
+      "priority": "P0",
+      "type": "UAT",
+      "acceptance_criteria": [
+        { "en": "100% MVP UAT sign-off with complete DHU instructions", "he": "אישור UAT מלא לכל ה-MVP עם מדריך DHU מפורט", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    },
+    {
+      "id": "FL-305",
+      "title_en": "Final MVP Security & Privacy Sign-off Audit",
+      "title_he": "ביקורת אבטחה ופרטיות סופית לפני שחרור MVP",
+      "description_en": "Final comprehensive check across secrets, Privacy by Design, Android permissions, Supabase RLS, Clickwrap legal enforcement, and dependency hygiene.",
+      "description_he": "בדיקה סופית מקיפה לסודות, פרטיות מהיסוד, הרשאות Android, מדיניות RLS, אישור משפטי והיגיינת תלויות.",
+      "sprint": "S3",
+      "status": "Backlog",
+      "assignee": "security_privacy",
+      "priority": "P0",
+      "type": "Security",
+      "acceptance_criteria": [
+        { "en": "All security checklist items verified green for MVP release", "he": "כל סעיפי צ'קליסט האבטחה מאומתים כירוקים לשחרור MVP", "done": false }
+      ],
+      "files_touched": [],
+      "updated_at": "2026-12-31T12:08:00Z"
+    }
+  ],
+  "system_health": {
+    "build_status": "passing",
+    "test_pass_rate": 100,
+    "tests_passed": 3,
+    "tests_total": 3,
+    "dataset_size_kb": 0,
+    "dataset_budget_kb": 300,
+    "tick_latency_ms": 0,
+    "tick_budget_ms": 5,
+    "component_tree": [
+      {
+        "id": "mission_control",
+        "path": "dashboard/ & .project/",
+        "name_en": "Mission Control & Kanban",
+        "name_he": "לוח בקרה ו-Kanban דו-לשוני",
+        "owner": "pm_lead",
+        "sprint": "S0",
+        "status": "done",
+        "coverage_pct": 100
+      },
+      {
+        "id": "expo_cng_shell",
+        "path": "app.config.ts & src/",
+        "name_en": "Expo Prebuild (CNG) Shell",
+        "name_he": "שלד Expo Prebuild (CNG)",
+        "owner": "core_mobile",
+        "sprint": "S0",
+        "status": "done",
+        "coverage_pct": 100
+      },
+      {
+        "id": "spatial_engine",
+        "path": "src/engine/spatial/",
+        "name_en": "RBush R-Tree & Pure-Math Matcher",
+        "name_he": "אינדקס RBush ומנוע התאמה (<5ms)",
+        "owner": "core_mobile",
+        "sprint": "S1",
+        "status": "planned",
+        "coverage_pct": 0
+      },
+      {
+        "id": "rules_hebcal",
+        "path": "src/engine/rules/",
+        "name_en": "Rules Engine, hebcal & Fail-Safe",
+        "name_he": "מנוע חוקים, לוח עברי ו-Fail-Safe",
+        "owner": "core_mobile",
+        "sprint": "S1",
+        "status": "planned",
+        "coverage_pct": 0
+      },
+      {
+        "id": "osm_ota_pipeline",
+        "path": "scripts/osm/ & src/data/",
+        "name_en": "OSM Overpass, overrides.json & OTA",
+        "name_he": "צינור OSM, overrides ו-OTA",
+        "owner": "data_ops",
+        "sprint": "S1",
+        "status": "planned",
+        "coverage_pct": 0
+      },
+      {
+        "id": "ui_i18n_sim",
+        "path": "src/ui/ & src/i18n/",
+        "name_en": "4-State UI, Night Mode, 4-Lang i18n & Simulator",
+        "name_he": "ממשק 4 מצבים, לילה, 4 שפות וסימולטור",
+        "owner": "core_mobile",
+        "sprint": "S1",
+        "status": "planned",
+        "coverage_pct": 0
+      },
+      {
+        "id": "android_bg_overlay",
+        "path": "modules/freelane-native/",
+        "name_en": "Kotlin Foreground Service & Floating Pill",
+        "name_he": "שירות רקע Kotlin ובועה צפה",
+        "owner": "native_android",
+        "sprint": "S2",
+        "status": "planned",
+        "coverage_pct": 0
+      },
+      {
+        "id": "tts_reporting",
+        "path": "src/services/tts/ & supabase/",
+        "name_en": "TTS Anti-Spam & Supabase INSERT-only Reporting",
+        "name_he": "קריינות TTS ודיווחים ל-Supabase",
+        "owner": "data_ops",
+        "sprint": "S2",
+        "status": "planned",
+        "coverage_pct": 0
+      },
+      {
+        "id": "android_auto",
+        "path": "modules/freelane-auto/",
+        "name_en": "Android Auto CarAppService & Headless Bridge",
+        "name_he": "Android Auto CarAppService וגשר Headless",
+        "owner": "native_android",
+        "sprint": "S3",
+        "status": "planned",
+        "coverage_pct": 0
+      }
+    ]
+  },
+  "security_checks": [
+    {
+      "id": "SEC-01",
+      "label_en": "Zero hardcoded secrets, API keys, or tokens",
+      "label_he": "אפס סודות, מפתחות API או טוקנים בקוד",
+      "status": "pass",
+      "sprint": "S0"
+    },
+    {
+      "id": "SEC-02",
+      "label_en": "Strict .gitignore blocking .env, keystores & build artifacts",
+      "label_he": "קובץ .gitignore קשיח החוסם .env, מפתחות ותוצרי בנייה",
+      "status": "pass",
+      "sprint": "S0"
+    },
+    {
+      "id": "SEC-03",
+      "label_en": "Privacy by Design: zero background location storage or transmission",
+      "label_he": "פרטיות מהיסוד: אפס שמירה או שליחה של היסטוריית מיקום ברקע",
+      "status": "pending",
+      "sprint": "S1"
+    },
+    {
+      "id": "SEC-04",
+      "label_en": "Mandatory Clickwrap legal terms (v1.0) & Fail-Safe Yellow (no false greens)",
+      "label_he": "אישור משפטי מחייב (Clickwrap v1.0) ואפס ירוק שגוי (Fail-Safe)",
+      "status": "pending",
+      "sprint": "S1"
+    },
+    {
+      "id": "SEC-05",
+      "label_en": "Minimal AndroidManifest.xml permissions only",
+      "label_he": "מינימום הרשאות הכרחיות בלבד ב-AndroidManifest.xml",
+      "status": "pending",
+      "sprint": "S2"
+    },
+    {
+      "id": "SEC-06",
+      "label_en": "Supabase RLS enforced (INSERT-only for anon + rate limiting)",
+      "label_he": "מדיניות Supabase RLS קשיחה (INSERT בלבד + הגבלת קצב)",
+      "status": "pending",
+      "sprint": "S2"
+    }
+  ]
+}
